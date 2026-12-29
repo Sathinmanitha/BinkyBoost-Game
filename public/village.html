@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset=utf-8><title>Trust Me Bro! • Galle Bay 3D</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}body{margin:0;overflow:hidden;touch-action:none;font:700 15px system-ui;color:white;background:#113f52}canvas{display:block}button,input{font:inherit;border:0;border-radius:18px;padding:13px 17px;color:#092c42}button{cursor:pointer;background:linear-gradient(#ffea71,#ffb82d);box-shadow:0 4px #c46a21;font-weight:900;touch-action:none}button:active{transform:translateY(3px)}[hidden]{display:none!important}
+#intro{position:fixed;inset:0;display:grid;place-items:center;background:#04284050;overflow:auto;touch-action:pan-y;padding:12px}
+article{background:#10354aee;border-radius:26px;overflow:hidden;width:min(390px,94vw);box-shadow:0 20px 60px #06324266;text-align:center}
+.cover{background:url(/galle.webp) center 47%/cover;height:clamp(85px,25vh,218px)}
+h1{font:italic 1000 32px Arial;margin:-20px 0 4px;letter-spacing:-2px;-webkit-text-stroke:6px #102745;paint-order:stroke fill}b{color:#ffdd54}p{font-size:14px;line-height:1.45;margin:10px 15px}input,#go{width:88%;margin:5px auto;text-align:center;user-select:text}#go{margin-bottom:20px}#cast{display:flex;justify-content:center;margin:14px 0;gap:5px}#cast img{width:13%;border:3px solid transparent;border-radius:100%}#cast img.on{border-color:#ffdc39;transform:scale(1.12)}#cast img{cursor:pointer}
+#hud{position:fixed;inset:0;pointer-events:none}#hud button,#pad{pointer-events:auto}
+#top{display:flex;align-items:center;justify-content:space-between;padding:14px;gap:5px}
+.box{padding:10px 14px;background:#082a40e6;border-radius:17px;box-shadow:0 3px 0 #0002}
+#guide,#message{position:absolute;top:80px;left:50%;transform:translateX(-50%);white-space:nowrap}
+#message{top:25%;background:#fff1b8;color:#163847;white-space:normal;text-align:center;width:max-content;max-width:90vw}
+#pad{position:absolute;left:6%;bottom:9%;height:120px;width:120px;border-radius:100%;background:#0a29395c;border:3px solid #fff9;display:grid;place-items:center}
+#stick{background:#ffffffe0;border-radius:100%;width:52px;height:52px;box-shadow:0 6px 0 #18364977}
+#actions{position:absolute;bottom:10%;right:5%;display:grid;gap:12px}
+#dance{background:#0e4662;color:white;box-shadow:0 4px #052c40}
+#arrow{display:inline-block;font-size:22px;margin-right:8px}
+#help{position:absolute;bottom:2%;font-size:12px;width:100%;text-align:center;text-shadow:0 1px 4px black}
+#again{position:absolute;top:35%;left:50%;margin-left:-65px}
+@media(max-height:500px){.cover{display:none}h1{margin-top:10px}#guide{top:65px}#pad{height:96px;width:96px}#cast{margin:6px}article{width:350px}}
+</style></head><body>
+<div id="intro"><article><div class="cover"></div><h1>TRUST ME <b>BRO!</b></h1><b>GALLE BAY • 3D</b><p>Explore together. Walk up to five friends to find them. Follow the yellow arrow.</p><div id="cast"></div><input id="nick" placeholder="Your nickname" maxlength="14"><p id="status">Loading the village…</p><button id="go" disabled>Play now</button></article></div>
+<div id="hud" hidden><div id="top"><div class="box">Found <b id="score">0/5</b></div><div class="box" id="count">Connecting</div><button id="share">Invite ↗</button></div><div class="box" id="guide"></div><div id="message" class="box" hidden></div><div id="pad"><div id="stick"></div></div><div id="actions"><button id="dance">Dance</button><button id="jump">Jump ↑</button></div><div id="help">Joystick / WASD to run • Drag to look • Space to jump</div><button id="again" hidden>New room</button></div>
+<script>window.onerror=()=>{document.getElementById('status').textContent='Unable to start 3D. Try Safari or Chrome with WebGL 2 enabled.'}</script><script type="module" src="/bay.js"></script></body></html>

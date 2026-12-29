@@ -1,0 +1,79 @@
+BinkyBoost
+
+PLAY ONLINE
+https://peekaboo-bros-729.argantwork05.chatgpt.site/trikes
+
+Open the link above in your browser. Choose Race friends to create a room
+and share its invite link with up to nine other players.
+
+MULTIPLAYER VOICE CHAT
+1. Open the online game in a browser. Tap Race friends, then Create room.
+2. Invite friends with the room link. Each person needs a separate player.
+3. Everyone joins with their microphone off. Leave Hear friends checked to
+   listen without needing to grant microphone access.
+4. Tap Mic off or press V, then allow microphone access. Tap again to mute.
+   During the race, the microphone is at the top right. Green means on.
+5. Friends on/off controls incoming voices. The speaker button or M controls
+   the game music and effects. Headphones help prevent echoes.
+6. In a race, tap Home for the voice controls, then Keep racing to return.
+   Leaving the room or switching away from the page stops your mic.
+
+PRIVACY AND CONNECTIONS
+Invite people you trust. Anyone in the room with listening on can hear a
+live mic. A direct connection may reveal your IP address to other players.
+The game has no conversation recording or playback feature. Voice first
+tries WebRTC. When a direct connection fails, the server can forward short
+encrypted packets. It uses a small rolling buffer with a 1.25-second
+delivery window. Session keys are created in the browser and not saved.
+Network quality affects voice latency and audio quality. If permission is
+blocked, open the link directly in a current browser, allow microphone
+access for this site and tap the mic again. Use HTTPS or localhost.
+
+HOSTING
+Keep the full server and database bindings when deploying. Voice setup uses
+/api/trikes/voice and the fallback uses /api/trikes/speak. They share the
+existing rooms table. No additional database migration is needed for
+an existing BinkyBoost installation. The encrypted fallback uses additional
+HTTP requests and database reads/writes while active. The default setup
+does not require a separate paid voice service.
+
+RUN A LOCAL COPY
+This is the complete project for the website that hosts BinkyBoost.
+Use a local server to load the game and its multiplayer API.
+
+1. Extract the entire ZIP. Open a terminal in the folder containing package.json.
+2. Install Node.js 24 with npm. Internet access is needed for the first install.
+3. Run these commands in order.
+
+   npm ci
+   npm run build
+
+4. For a fresh local database, run the next command once. It creates the rooms
+   table in your local development database. Skip it if that table already exists.
+
+   node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_famous_warpath.sql
+
+5. Run the development server.
+
+   npm run dev
+
+6. Open the local address printed in the terminal and add /trikes.html to it.
+   The website home page also includes a BinkyBoost link.
+   To race with friends on other devices, use the online link above.
+
+PROJECT FILES
+public/trikes.html     Game entry page
+public/trikes/         Race logic, tracks, characters, artwork, fonts and sounds
+public/three*.js       Shared 3D engine
+app/api/trikes/        Multiplayer API and race room logic
+drizzle/               Database setup
+scripts/               Build tools and tests
+README.md              Framework and hosting notes
+
+Run the race and voice tests from the project folder with Node.js 24.
+
+   node scripts/trikes-test.mjs
+   node scripts/trikes-voice-test.mjs
+
+This copy includes the original shared site files. It omits installed packages,
+generated builds, server credentials, live room data and players' saved progress.
