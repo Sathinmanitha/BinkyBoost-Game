@@ -22,8 +22,8 @@ const localBindingConfig = {
     ? [
         {
           binding: d1,
-          database_name: "site-creator-d1",
-          database_id: SITE_CREATOR_PLACEHOLDER_DATABASE_ID,
+          database_name: "binkyboost-db",
+          database_id: process.env.BINKYBOOST_D1_ID?.trim() || SITE_CREATOR_PLACEHOLDER_DATABASE_ID,
         },
       ]
     : [],
